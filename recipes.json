@@ -1,0 +1,300 @@
+[
+  {
+    "id": "pate-chaud",
+    "name": "Pate Chaud, Burek Style",
+    "type": "baked",
+    "description": "Square puff pastry pies filled with seasoned beef, sealed with a fork and glazed with egg yolk.",
+    "label": "one is not enough",
+    "pattern": "",
+    "photo": "photos/pate-chaud.jpg",
+    "photoAlt": "A golden square puff pastry pie topped with a sprig of parsley, with more pies around it",
+    "dish": "baked",
+    "drawings": [
+      "onion",
+      "egg"
+    ],
+    "amount": 1,
+    "unit": "batch",
+    "units": "batches",
+    "makes": "One batch uses 1 package of puff pastry",
+    "prep": "",
+    "cook": "Bakes for 25-28 minutes",
+    "total": "",
+    "ingredients": [
+      "Filling:",
+      "1 lb ground beef, 85/15",
+      "1 small sweet or yellow onion, finely chopped",
+      "1 shallot, finely chopped",
+      "4 cloves garlic, minced",
+      "1 tbsp Vegeta",
+      "1 tsp paprika",
+      "1/2 tsp onion powder",
+      "1/2 tsp garlic powder",
+      "1/2 tsp black pepper",
+      "1 1/2 tsp dried mustard",
+      "1/2 bunch parsley, leaves only, finely chopped",
+      "Pastry:",
+      "1 package puff pastry, thawed",
+      "2 egg yolks",
+      "1 tbsp water",
+      "Chopped parsley, for topping"
+    ],
+    "steps": [
+      "In a pan, brown the ground beef. Add the garlic, onion, shallot, Vegeta, paprika, onion powder, garlic powder, and black pepper. Cook until the onion softens and the beef is fully cooked.",
+      "Take the pan off the heat and stir in the dried mustard and parsley. Adding the mustard now keeps it from cooking too much, since it still bakes in the oven. Let the filling cool completely.",
+      "Preheat the oven to 400°F and line a baking sheet with parchment.",
+      "Unfold the puff pastry and cut it into even squares. Set half of them on the baking sheet.",
+      "Whisk the egg yolks with the water. Spoon filling onto the center of each square, then brush the borders with the yolk wash.",
+      "Lay the other squares on top. Press the edges together, then seal all four sides with a fork.",
+      "Brush the tops with the yolk wash. Bake at 400°F for 25-28 minutes, until puffed and deep golden.",
+      "Let the pies cool for 5 minutes, then top with chopped parsley."
+    ],
+    "notes": "",
+    "adaptedFrom": "",
+    "adaptedLink": "",
+    "related": [
+      "burek"
+    ],
+    "storyTitle": "Burek meets pate chaud",
+    "storyDate": "",
+    "story": [
+      {
+        "text": "This was our take on pate chaud, but we used the burek filling, added dried mustard, and used puff pastry."
+      },
+      {
+        "photo": "photos/pate-chaud-plate.jpg",
+        "alt": "Hands holding a platter of golden square pies sprinkled with parsley",
+        "caption": "with a kick of mustard",
+        "tape": "mustard"
+      }
+    ]
+  },
+  {
+    "id": "crying-tiger",
+    "name": "Crying Tiger",
+    "type": "grill",
+    "description": "Thai-style grilled steak, marinated overnight in garlic, black pepper, shallot, soy, and oyster sauce.",
+    "label": "certified showstopper",
+    "pattern": "",
+    "photo": "photos/crying-tiger.jpg",
+    "photoAlt": "Grilled steaks with dark char marks on a wooden cutting board",
+    "dish": "mash",
+    "drawings": [
+      "lime",
+      "garlic"
+    ],
+    "amount": 1.5,
+    "unit": "lb",
+    "units": "lb",
+    "step": 0.25,
+    "ask": "How much steak do you have?",
+    "makes": "Written for 1 1/2 lb of steak",
+    "prep": "",
+    "cook": "Marinates overnight",
+    "total": "",
+    "ingredients": [
+      "1 1/2 lb steaks, flank or loin flap",
+      "Marinade:",
+      "1/2 tsp black peppercorns",
+      "2 cloves garlic",
+      "1 shallot, chopped",
+      "2 tbsp soy sauce",
+      "1 1/2 tbsp oyster sauce",
+      "2 tsp sugar",
+      "1 tbsp lime juice",
+      "2 tbsp neutral oil",
+      "To serve:",
+      "Red leaf lettuce, mint, and cilantro",
+      "Sliced cucumber and lime wedges",
+      "Rice",
+      "Nuoc cham"
+    ],
+    "steps": [
+      "Crush the peppercorns and garlic together in a mortar and pestle.",
+      "Add the chopped shallot and crush it in.",
+      "Stir in the soy sauce, oyster sauce, sugar, lime juice, and oil.",
+      "Put the steaks and marinade in a zip-top bag. Turn to coat, then refrigerate overnight.",
+      "Grill the steaks over high heat until they are charred outside and cooked the way you like. Throw out any leftover marinade.",
+      "Let the steaks rest a few minutes, then slice them thinly against the grain.",
+      "Serve over the greens with rice and nuoc cham."
+    ],
+    "notes": "",
+    "adaptedFrom": "",
+    "adaptedLink": "",
+    "related": [],
+    "storyTitle": "Made for grill parties",
+    "storyDate": "",
+    "story": [
+      {
+        "text": "I brought this to grill parties and it goes over very well. I marinate it overnight."
+      },
+      {
+        "photo": "photos/crying-tiger-crush.jpg",
+        "alt": "Cracked black peppercorns in a stone mortar and pestle",
+        "caption": "crush the peppercorns",
+        "tape": "white"
+      },
+      {
+        "photo": "photos/crying-tiger-grill.jpg",
+        "alt": "Two marinated steaks on a lit grill",
+        "caption": "onto the fire",
+        "tape": "mustard"
+      },
+      {
+        "text": "I served it with a bed of greens and then rice and nuoc cham."
+      },
+      {
+        "photo": "photos/crying-tiger-greens.jpg",
+        "alt": "A platter of red leaf lettuce, mint, cilantro, and lime wedges",
+        "caption": "a bed of greens",
+        "tape": "pale"
+      }
+    ]
+  },
+  {
+    "id": "burek",
+    "name": "Burek (Beef)",
+    "type": "baked",
+    "description": "A Bosnian pastry of seasoned beef rolled in buttery phyllo, coiled in a pan, and baked until golden and crisp.",
+    "label": "top marks from Big A",
+    "pattern": "",
+    "photo": "photos/burek.jpg",
+    "photoAlt": "Baked burek, golden and topped with sesame seeds",
+    "dish": "baked",
+    "drawings": [
+      "parsley",
+      "egg"
+    ],
+    "amount": 1,
+    "unit": "pan",
+    "units": "pans",
+    "makes": "Makes one 9-inch pan",
+    "prep": "",
+    "cook": "Bakes for 25 minutes",
+    "total": "",
+    "ingredients": [
+      "1 small sweet or yellow onion, finely chopped",
+      "1 shallot, finely chopped",
+      "1/2 bunch parsley, leaves only, finely chopped",
+      "4 cloves garlic, minced",
+      "1 package (about 1 lb) ground beef, 85/15",
+      "1 tbsp Vegeta",
+      "1 tsp paprika",
+      "1/2 tsp onion powder",
+      "1/2 tsp garlic powder",
+      "1/2 tsp black pepper",
+      "1 stick butter, melted",
+      "1 package phyllo dough",
+      "1 egg, beaten (for egg wash)",
+      "Sesame seeds, for topping"
+    ],
+    "steps": [
+      "Preheat the oven to 400°F.",
+      "Finely chop the onion, shallot, and parsley leaves. Mince the garlic.",
+      "In a pan, brown the ground beef. Add the garlic, onion, shallot, Vegeta, onion powder, garlic powder, paprika, and black pepper. Cook until the onion softens and the beef is fully cooked. Stir in the parsley at the end and remove from heat. Chill the meat mixture for a few minutes before assembling.",
+      "Melt the butter. Peel back one sheet of phyllo dough at a time, brushing each with melted butter, and layer three sheets together.",
+      "Spoon the meat mixture across the layered phyllo sheet, roll it up into a log, then coil the log into the cake pan.",
+      "Repeat with the remaining phyllo and filling, coiling each new roll against the last inside the pan.",
+      "Brush the top with the beaten egg and sprinkle sesame seeds over the surface.",
+      "Bake at 400°F for 25 minutes, until golden and crisp.",
+      "Let it rest a few minutes before slicing so it holds together better."
+    ],
+    "notes": "",
+    "adaptedFrom": "",
+    "adaptedLink": "",
+    "related": [],
+    "storyTitle": "Adventures in Burek",
+    "storyDate": "August 5th, 2026",
+    "story": [
+      {
+        "text": "My friend Azer is Bosnian. Whenever he travels, I ask him to send me pictures of his meals, a favorite topic of mine that he always humors. I wanted to make him something Bosnian as a surprise, even though it is a cuisine I do not know well. I started looking up what I could reasonably attempt, and burek is the dish I landed on making.\n\nI am familiar with most Asian cuisines. Bosnian food was new territory, and Azer was my resident expert. He had mentioned Vegeta so many times over the years that I had bought a bottle just to understand what he meant. Vegeta has this chicken forward flavor with herbs. When I found a recipe, I was sure to add Vegeta to the filling, you know, to battle all of those DBZ baddies.\n\nI brought the ingredients over to Can't Wait for Kait's place and we made it there together. I chopped the onion, shallot, and parsley. She browned the beef, added the garlic and spices, stirred in the parsley at the end, then popped the whole mixture in the blast chiller for a few minutes to cool it down. Dynamic duo status achieved."
+      },
+      {
+        "photo": "photos/burek-setup.jpg",
+        "alt": "A coil of filled phyllo in a cake pan beside a plate of cooked beef filling, eggs, and melted butter",
+        "caption": "dynamic duo status: achieved",
+        "tape": "pale"
+      },
+      {
+        "text": "We peeled back the phyllo one sheet at a time, brushed each with butter, and stacked three sheets before spooning on the filling and rolling it into a coil in the cake pan. When a sheet ripped, we patched it with a scrap of dough, you could call it a dough bandage, and kept going. We kept rolling and filling until we ran out of filling, then brushed the top with egg wash and sesame seeds."
+      },
+      {
+        "photo": "photos/burek-roll.jpg",
+        "alt": "Hands rolling filled phyllo into a log",
+        "caption": "roll",
+        "tape": "white"
+      },
+      {
+        "photo": "photos/burek-coil.jpg",
+        "alt": "Coiling a log of filled phyllo into the cake pan",
+        "caption": "coil",
+        "tape": "white",
+        "right": true
+      },
+      {
+        "photo": "photos/burek-unbaked.jpg",
+        "alt": "The unbaked burek, brushed with egg wash and covered in sesame seeds",
+        "caption": "dough bandages and all",
+        "tape": "mustard"
+      },
+      {
+        "text": "After baking, it was golden, crisp, and aromatic. Kait rounded it out with steamed green beans and rice with butter and Vegeta on the side."
+      },
+      {
+        "photo": "photos/burek-oven.jpg",
+        "alt": "Taking the golden burek out of the oven, with green beans and rice on the stove",
+        "caption": "golden, crisp, aromatic",
+        "tape": "white"
+      },
+      {
+        "photo": "photos/burek-ready.jpg",
+        "alt": "Holding up the burek in its pan while two dogs look on",
+        "caption": "will sit for burek",
+        "tape": "pale",
+        "beside": true,
+        "tall": true
+      },
+      {
+        "text": "The burek sat there, golden and ready, waiting on my resident Bosnian food expert, who apparently had to stop by happy hour first. When he did finally try it, he said it was delicious, then asked for a spinach and cheese version, and a potato version. Big A gave it top marks, no curve needed."
+      }
+    ]
+  },
+  {
+    "id": "azers-silky-mash",
+    "name": "Azer's Silky Mash",
+    "type": "sides",
+    "description": "A generous, runny mash made with a whole stick of butter and milk poured with heart.",
+    "label": "from Azer",
+    "pattern": "",
+    "photo": "",
+    "photoAlt": "",
+    "dish": "mash",
+    "drawings": [],
+    "amount": 4,
+    "unit": "serving",
+    "units": "servings",
+    "makes": "",
+    "prep": "",
+    "cook": "Boils for 15-20 minutes",
+    "total": "",
+    "ingredients": [
+      "2 lb russet or Yukon Gold potatoes, peeled and cubed",
+      "1 stick of butter (the whole thing)",
+      "Whole milk, poured with your heart",
+      "Salt to taste"
+    ],
+    "steps": [
+      "Boil the potatoes in salted water until fork tender, about 15-20 minutes. Drain well.",
+      "Throw all the butter into the hot potatoes right away. Let it melt in.",
+      "Pour the milk with your heart - not by measure, but by feel. Add more if you want it looser.",
+      "Whisk with a flick of the wrist until smooth and silky. Season with salt to taste."
+    ],
+    "notes": "The mash should be loose, creamy, and almost pourable.",
+    "adaptedFrom": "",
+    "adaptedLink": "",
+    "related": [],
+    "storyTitle": "",
+    "storyDate": "",
+    "story": []
+  }
+]

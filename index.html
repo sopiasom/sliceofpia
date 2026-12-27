@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Slice of Pia</title>
+<meta name="claude:search" content="A personal recipe site with search, filters, and recipe pages. Each recipe has a dial that rescales the ingredients, steps to check off, and sometimes a story with photos. A form adds new recipes. Mustard, teal, and burgundy with patterned headers and handwritten labels.">
+<meta name="description" content="Recipes and the stories behind them.">
+<!-- Preview picture for shared links. It needs the full web address of the site. -->
+<meta property="og:title" content="A Slice of Pia">
+<meta property="og:description" content="Recipes and the stories behind them.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23DFA521'/%3E%3Cpath d='M16 16V5a11 11 0 1 0 11 11z' fill='%237A1F30'/%3E%3Cpath d='M19 13V3a10 10 0 0 1 10 10z' fill='%237A1F30'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap">
+<style>
+:root{color-scheme:light;--sl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.11' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M26 26c0-3 5-3 5 1 0 6-10 6-10-2 0-9 16-10 16 2 0 7-5 11-11 11'/%3E%3Cpath d='M78 78c0-3 5-3 5 1 0 6-10 6-10-2 0-9 16-10 16 2 0 7-5 11-11 11'/%3E%3C/g%3E%3C/svg%3E");--ink:#12302F;--tom:#7A1F30;--man:#DFA521;--gua:#BFDDD6;--blush:#FCF5E3;--par:#0F6B6B;--pea:#7A1F30;--chk:rgba(223,165,33,.28);--dbg:#DFA521;--dcog:#0F6B6B;--dnum:#FFFFFF;--dask:#12302F;--spi:var(--sl);--hdr:#DFA521;--lcr:#FFF6DF;--pg:#FFFDF8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--pg);color:var(--ink);font:400 1.0625rem/1.65 "Roboto Flex",Roboto,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-stretch:135%;font-weight:850;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}[hidden]{display:none!important}img,svg{display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pea);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--tom);color:#fff;font-weight:650;text-decoration:none}
+.btn.q{background:var(--gua);color:var(--ink)}
+.tape{font:400 1.5rem/1.05 "Gochi Hand",cursive;padding:8px 14px;border-radius:3px;background:#fff;color:var(--ink);width:fit-content}
+.coil{background-color:var(--par);background-image:var(--spi)}
+.ging{background-color:#fff;background-image:linear-gradient(90deg,var(--chk) 50%,transparent 50%),linear-gradient(var(--chk) 50%,transparent 50%);background-size:44px 44px}
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding-block:18px}
+header.top{background:var(--hdr);box-shadow:0 0 0 100vmax var(--hdr);clip-path:inset(0 -100vmax)}
+main#home{padding-top:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.logo svg{width:68px;height:68px;overflow:visible}
+.logo b{font-stretch:135%;font-weight:850;font-size:clamp(1.4rem,5vw,2rem);line-height:1;letter-spacing:-.02em}
+.cog{position:relative;aspect-ratio:1;width:100%}
+.cog svg{width:100%;height:100%;overflow:visible}
+/* home */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));border-radius:44px;overflow:hidden;background:var(--blush);text-decoration:none;color:inherit}
+.feat .pic{position:relative;display:grid;place-items:center;padding:40px 30px 56px}
+.feat .cog{max-width:370px}
+.feat .tape{position:absolute;right:20px;bottom:20px;rotate:3deg;background:var(--man)}
+.feat .txt{padding:36px;display:grid;gap:14px;align-content:center;justify-items:start}
+.feat h1{font-size:clamp(2.2rem,5.5vw,3.5rem)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
+.chips button{border:0;border-radius:12px;min-height:46px;padding:0 20px;font-weight:650;background:var(--gua);transition:border-radius .2s}.chips button[aria-pressed=true]{background:var(--tom);color:#fff;border-radius:23px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;padding-bottom:56px}
+.card{border-radius:36px;overflow:hidden;background:var(--blush);text-decoration:none;color:inherit}.card:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.15em}.go{font-weight:650;color:var(--tom)}
+.card .pic{position:relative;display:grid;place-items:center;padding:26px 20px 34px}.card .cog{max-width:200px}
+.card .tape{position:absolute;left:16px;bottom:14px;rotate:-3deg}
+.card:only-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.card:only-child .txt{align-content:center;padding:28px 36px}
+.card h2{font-size:1.5rem}.card .txt{padding:20px 24px 26px;display:grid;gap:6px}
+/* recipe */
+.float{position:fixed;right:20px;bottom:20px;z-index:5;box-shadow:0 0 0 4px #fff}
+.hero{padding:26px 0 48px}
+.hero .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 44px;align-items:center}
+.hero .cog{max-width:470px;margin:auto}
+.hero .txt{background:#fff;border-radius:44px;padding:36px 34px;display:grid;gap:16px;justify-items:start}
+.hero h1{font-size:clamp(2.6rem,7vw,4.5rem)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.story{padding-block:52px;display:grid;gap:30px}
+.story h2,.rec h2{font-size:clamp(1.8rem,4.5vw,2.75rem)}
+.story>*{max-width:700px;margin-inline:auto;width:100%}
+.prose{display:grid;gap:20px;font-size:1.125rem}
+figure{margin:0;position:relative;aspect-ratio:4/3}
+figure img{width:100%;height:100%;object-fit:cover;border-radius:28px}
+figcaption{position:absolute;left:16px;bottom:16px;rotate:-2deg;max-width:calc(100% - 32px)}
+.pics{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pics .big{grid-column:1/-1}
+.end{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 32px;align-items:center}
+.end figure{aspect-ratio:3/4;margin-inline:auto;width:100%}
+.rec{background:var(--blush);padding:52px 0 64px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 48px;margin-top:26px}
+.dial{background:var(--dbg);border-radius:44px 44px 12px 12px;padding:22px 14px;display:flex;justify-content:center;align-items:center;gap:20px}
+.dial button{width:68px;height:68px;flex:none;border:0;padding:0;border-radius:24px;background:#fff;display:grid;place-content:center;transition:border-radius .2s}
+.dial button:active{border-radius:14px}.dial button:disabled{opacity:.45;cursor:default}
+.num{position:relative;width:140px;height:140px;flex:none;display:grid;place-content:center;text-align:center;color:var(--dnum)}
+.num svg{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.num b{position:relative;font-stretch:120%;font-weight:850;font-size:3.2rem;line-height:1}.num span{position:relative;line-height:1.2}
+.dial{flex-wrap:wrap}.ask{color:var(--dask);flex-basis:100%;text-align:center;font-weight:750;font-size:1.2rem;margin-bottom:-6px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+h3{font-size:1.5rem;scroll-margin-top:80px}.tip{margin-bottom:12px}
+.clr{min-height:44px;border:0;background:none;padding:0 4px;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.ings{margin-top:4px;padding:18px 26px 22px;background:#fff;border-radius:12px 12px 44px 44px}
+.ings ul{list-style:none;margin:4px 0 0;padding:0}
+.ings label{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:9px 0;cursor:pointer;line-height:1.6}
+.ings input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;border:2.5px solid var(--ink);border-radius:9px;background:#fff;cursor:pointer}
+.ings input:checked{border-color:var(--tom);background:var(--tom) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l5 5 9-11' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.ings b{font-weight:750;color:var(--tom);border-radius:6px}
+.ings input:checked+span{text-decoration:line-through;opacity:.65}
+.ings span b{padding:3px;margin:-3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ings span b.sp{margin-right:1px}
+.flash b{animation:fl 1s}@keyframes fl{0%,40%{background-color:var(--man)}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps button{display:grid;grid-template-columns:46px 1fr;width:100%;text-align:left;border:0;background:none;padding:10px 8px;border-radius:18px;font-size:1.1875rem;line-height:1.55}
+.steps button>b{font-stretch:120%;font-weight:850;font-size:1.6rem;line-height:1.8rem;color:var(--tom)}
+.steps button[aria-pressed=true]{background:#FFDFE1}.steps button[aria-pressed=true]>span{text-decoration:line-through;opacity:.7}
+.bar{display:none}
+.more{padding-block:48px 8px}.more>h2{font-size:clamp(1.8rem,4.5vw,2.75rem);margin-bottom:20px}
+.sub{font:400 1.7rem/1.1 "Gochi Hand",cursive;color:var(--tom)}.meta{font-weight:650}
+#q{flex:0 1 340px;height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:24px;background:#fff;color:var(--ink);font:inherit;font-size:1rem}
+#q::placeholder{color:var(--ink);opacity:.72}
+@media(max-width:760px){#q{flex:1 1 100%}.bar{display:flex;gap:8px;position:sticky;top:0;z-index:4;background:var(--blush);padding:10px 20px}.bar button{flex:1;min-height:46px;border:0;border-radius:12px;background:var(--gua);font-weight:650}.bar button[aria-current]{background:var(--tom);color:#fff;border-radius:23px}.rec{padding-top:12px!important}.rec h2{margin-top:18px}}
+@media(max-width:480px){.dial{gap:10px}.dial button{width:60px;height:60px}.num{width:124px;height:124px}figcaption.tape{font-size:1.25rem}.pics:not(.keep){grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.ings b,.steps button>b{color:var(--ink)}
+.steps button>b{font-weight:700;font-size:1.35rem}
+.steps button[aria-pressed=true]{background:var(--gua)}
+.go{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.chips button[aria-pressed=true]{background:var(--ink)}
+.sub{color:var(--ink)}
+.rec h2,.story h2,.more>h2{font-size:clamp(1.6rem,3.6vw,2.1rem);font-weight:750}
+h3{font-size:1.3rem;font-weight:750}
+.card .ging .tape{background:var(--man)}
+/* ---------- Real site additions ---------- */
+.scal{background-color:var(--tom);background-image:radial-gradient(circle at 50% 100%,transparent 13px,rgba(255,255,255,.14) 13px 17px,transparent 17px);background-size:44px 22px}
+.dots{background-color:var(--gua);background-image:radial-gradient(var(--par) 5px,transparent 5.5px),radial-gradient(var(--par) 5px,transparent 5.5px);background-size:52px 52px;background-position:0 0,26px 26px}
+.bars{background-color:var(--tom);background-image:linear-gradient(90deg,rgba(255,255,255,.1) 8px,transparent 8px);background-size:40px 100%}
+main{min-height:60vh;outline:none}
+main:focus-visible{outline:none}
+.pics .tallpic img{object-position:50% 20%}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2.5px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer}
+input[type=checkbox]:checked{border-color:var(--tom);background:var(--tom) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l5 5 9-11' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.num input{position:relative;width:112px;height:58px;padding:0;margin:0 auto;border:0;border-radius:14px;background:none;color:inherit;text-align:center;font-family:inherit;font-stretch:120%;font-weight:850;font-size:3.2rem;line-height:1;appearance:textfield;-moz-appearance:textfield}
+.num input.long{font-size:2.3rem}.num input:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none;margin:0}
+.credit{margin-top:10px}.credit a{color:inherit}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tools .btn{min-height:46px}.btn[aria-pressed=true]{background:var(--par);color:#fff}
+.hint{padding:14px 0 0;font-size:.98rem}
+.group{font-weight:750;padding:12px 0 2px}
+.notes{margin-top:22px;white-space:pre-line}
+figure.tall{max-width:440px;aspect-ratio:3/4}
+.foot{margin-top:56px;background:var(--par);color:#fff}
+.foot .in{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding-block:26px}
+.foot a,.foot button{color:#fff;background:none;border:0;padding:10px 0;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.foot :focus-visible{outline-color:#fff}
+.pending{background:var(--gua);color:var(--ink)}.pending .in{padding-block:18px;display:grid;gap:12px}
+.pending ol{margin:0;padding-left:22px}.pending ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.file{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:9;background:var(--ink);color:#fff;padding:14px 24px;border-radius:24px;max-width:calc(100vw - 32px)}
+.err{color:#9B1C1C;font-weight:650}
+form{max-width:760px;margin:0 auto;display:grid;gap:20px;padding-bottom:20px}
+form h1{font-size:clamp(2rem,6vw,3rem);padding-top:36px}
+fieldset{border:0;margin:0;padding:26px;border-radius:32px;background:var(--blush);display:grid;gap:18px}
+legend{float:left;width:100%;padding:0;font-size:1.4rem;font-stretch:135%;font-weight:800}
+.f{display:grid;gap:6px}.f>label,.f>b{font-weight:650}.f small{font-size:.97rem}
+.f input:not([type=checkbox]):not([type=range]):not([type=file]),.f textarea,.f select{width:100%;min-height:48px;padding:11px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:inherit}
+.f textarea{resize:vertical;line-height:1.55}.f input[type=range]{width:100%;height:30px;accent-color:var(--par)}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px 0 8px;border-radius:14px;background:#fff;border:2px solid transparent;cursor:pointer}
+.picks label:has(:checked){border-color:var(--par);background:var(--gua)}.picks svg{width:36px;height:36px}
+.crop{display:flex;flex-wrap:wrap;gap:20px;align-items:center}.crop canvas{width:190px;height:190px;border-radius:50%;background:#ddd}.crop>div{flex:1 1 220px}
+.block{background:#fff;border-radius:20px;padding:16px;display:grid;gap:12px}.block img{width:100%;max-width:260px;border-radius:14px}
+.block .row{gap:4px 16px}.mini{min-height:44px;border:0;background:none;padding:0;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.scalecheck{background:#fff;border-radius:16px;padding:14px 18px}.scalecheck ul{margin:6px 0 0;padding-left:20px}
+@media print{
+ *{animation:none!important}
+ header,.foot,.pending,.toast,.bar,.tools,.dial,.more,.story,#float,#hpic,#hlab,#hjump,.clr,.tip,.ings input{display:none!important}
+ body,.rec,.hero,.hero .txt,.ings{background:none!important;padding:0!important}
+ .rec h2{display:none}.cols{display:block;margin-top:10px}.ings label{display:block;padding:2px 0}.hero .in{display:block}.hero h1{font-size:26pt}.steps button{padding:4px 0;font-size:12pt}
+}
+</style>
+</head>
+<body>
+<header class="in top"><a class="logo" href="#/" aria-label="A Slice of Pia, home"><span id="lg"></span><b>A Slice<br>of Pia</b></a><a class="btn q" id="all" href="#/">All recipes</a><input id="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients"></header>
+<div id="pending" class="pending" hidden></div>
+
+<main id="home" class="in" tabindex="-1">
+  <p id="bad" class="err" hidden>The recipes didn't load. Check that recipes.json sits next to index.html in the repository.</p>
+  <div id="feat"></div>
+  <div class="chips" id="chips"></div>
+  <div class="cards" id="cards"></div><p id="none" hidden>No recipes match. Try another word or choose All.</p>
+</main>
+
+<main id="page" tabindex="-1" hidden>
+  <section class="hero" id="hero"><div class="in"><div class="cog" id="hpic"></div>
+    <div class="txt"><span class="tape" id="hlab" style="background:var(--man);rotate:-2deg"></span><h1 id="htitle"></h1><p id="hdesc"></p><p class="meta" id="hmeta"></p>
+    <p class="credit" id="credit"></p>
+    <div class="row" id="hjump"><button class="btn jump" id="skip">Jump to recipe</button></div></div></div></section>
+  <article class="in story" id="story"></article>
+  <button class="btn jump float" id="float" hidden>Jump to recipe</button>
+  <section class="rec" id="recipe"><nav class="bar" aria-label="Recipe sections"><button data-to="ih">Ingredients</button><button data-to="sh">Steps</button></nav>
+  <div class="in"><h2>The recipe</h2>
+    <div class="tools"><button class="btn q" id="wake" aria-pressed="false" hidden>Keep screen on</button><button class="btn q" id="print">Print recipe</button><button class="btn q" id="copy">Copy recipe</button></div>
+    <div class="cols">
+    <div><div class="dial"><p class="ask" id="ask"></p><button id="dn" aria-label="Less"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></button><div class="num"><svg id="ck" viewBox="0 0 100 100" aria-hidden="true"></svg><input id="n" type="number" inputmode="decimal" step="any" aria-labelledby="ask"><span id="u"></span></div><button id="up" aria-label="More"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M16 5v22" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></button></div>
+    <div class="ings"><div class="hd"><h3 id="ih">Ingredients</h3><button class="clr" id="ci" hidden>Clear checks</button></div><ul id="ings"></ul><p class="hint" id="hint" hidden></p></div></div>
+    <div><div class="hd"><h3 id="sh">Steps</h3><button class="clr" id="cs" hidden>Clear checks</button></div><p class="tip">Tap a step to mark it done.</p><ol class="steps" id="steps"></ol><div class="notes" id="notes"></div></div></div></div></section>
+  <section class="in more" id="moreBox"><h2>More recipes</h2><div class="cards" id="more"></div></section>
+</main>
+
+<main id="edit" class="in" tabindex="-1" hidden></main>
+
+<footer class="foot"><div class="in"><span>A Slice of Pia</span><span class="row" style="gap:4px 24px"><a href="#/new">Add a recipe</a><a id="editLink" hidden>Edit this recipe</a><button id="del" hidden>Delete this recipe</button></span></div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+/* ---------- Scaling amounts ---------- */
+const VULGAR={"½":1/2,"⅓":1/3,"⅔":2/3,"¼":1/4,"¾":3/4,"⅛":1/8,"⅜":3/8,"⅝":5/8,"⅞":7/8,"⅙":1/6,"⅕":1/5};
+const V="["+Object.keys(VULGAR).join("")+"]";
+const NUM=`(?:\\d+\\s+\\d+\\/\\d+|\\d+\\s*${V}|\\d+\\/\\d+|${V}|\\d*\\.\\d+|\\d+)`;
+const AMOUNT=new RegExp(`^(${NUM})(?:(\\s*(?:-|–|to)\\s*)(${NUM}))?`);
+const FRACTIONS=[[0,""],[1/8,"1/8"],[1/4,"1/4"],[1/3,"1/3"],[3/8,"3/8"],[1/2,"1/2"],[5/8,"5/8"],[2/3,"2/3"],[3/4,"3/4"],[7/8,"7/8"],[1,""]];
+const SPOONS={tsp:1,teaspoon:1,teaspoons:1,tsps:1,t:1,tbsp:3,tbsps:3,tablespoon:3,tablespoons:3,T:3,cup:48,cups:48};
+const METRIC=/^(g|gram|grams|kg|ml|l|liter|liters|litre|litres)$/i;
+const WEIGHT=/^(oz|ounce|ounces|lb|lbs|pound|pounds)$/i;
+const COUNTED="cup stick clove sheet can jar slice piece bunch sprig stalk head package packet bag bottle handful pinch dash pound ounce gram liter egg yolk onion shallot scallion potato tomato carrot lime lemon pepper chili leaf thigh breast fillet mushroom cucumber eggplant apple banana mango pineapple avocado tortilla noodle".split(" ");
+const PLURALS={leaf:"leaves",potato:"potatoes",tomato:"tomatoes",bunch:"bunches",pinch:"pinches",dash:"dashes",radish:"radishes",mango:"mangoes"};
+const plural=w=>PLURALS[w]||w+"s";
+const TO_PLURAL={},TO_SINGLE={};
+COUNTED.forEach(w=>{TO_PLURAL[w]=plural(w);TO_SINGLE[plural(w)]=w});
+
+function toNumber(s){
+  s=s.trim();
+  const v=s.match(new RegExp(`^(\\d*)\\s*(${V})$`));
+  if(v)return Number(v[1]||0)+VULGAR[v[2]];
+  return s.split(/\s+/).reduce((t,p)=>{const[a,b]=p.split("/");return t+(b?a/b:Number(a))},0);
+}
+function nearest(n){
+  const whole=Math.floor(n),part=n-whole;
+  const f=FRACTIONS.reduce((a,b)=>Math.abs(b[0]-part)<Math.abs(a[0]-part)?b:a);
+  return{value:whole+f[0],text:f[0]===1?String(whole+1):[whole||"",f[1]].filter(x=>x!=="").join(" ")};
+}
+function show(n,metric){
+  if(metric)return String(n>=10?Math.round(n):Math.round(n*10)/10||Math.round(n*100)/100);
+  return nearest(n).text||String(Math.round(n*100)/100);
+}
+function agree(word,n){
+  const w=word.toLowerCase(),r=n>1.001?TO_PLURAL[w]:TO_SINGLE[w];
+  if(!r)return word;
+  return word[0]===word[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r;
+}
+/* Pick a spoon or cup size that is easy to measure. Input is in teaspoons. */
+function spoons(tsp){
+  const cups=tsp/48,c=nearest(cups);
+  if(cups>=1||(cups>=.24&&Math.abs(c.value-cups)/cups<.03&&!/8/.test(c.text)))return[cups,cups>1.001?"cups":"cup"];
+  if(tsp>=2.99)return[tsp/3,"tbsp"];
+  return[tsp,"tsp"];
+}
+/* Returns {amount,rest}. Lines that do not start with an amount come back unchanged. */
+function scale(line,k){
+  const m=line.match(AMOUNT);
+  if(!m)return{amount:"",rest:line};
+  let rest=line.slice(m[0].length);
+  if(/^[-%/]/.test(rest))return{amount:"",rest:line};           /* "2-inch piece", "2% milk" */
+  const um=rest.match(/^(\s*)([A-Za-z]+)(\.?)(?![A-Za-z])/);
+  let unit=um?um[2]:"",gap=um?um[1]:"";
+  const spoon=SPOONS[unit]||SPOONS[unit.toLowerCase()];
+  const metric=METRIC.test(unit),measured=spoon||metric||WEIGHT.test(unit);
+  const isUnit=measured||(!/^\s*eggs?\s+(yolk|white)/i.test(rest)&&(TO_PLURAL[unit.toLowerCase()]||TO_SINGLE[unit.toLowerCase()]));
+  if(isUnit)rest=rest.slice(um[0].length);
+  if(k===1)return{amount:m[0]+(isUnit?um[0]:""),rest};
+
+  let lo=toNumber(m[1])*k,hi=m[3]?toNumber(m[3])*k:null;
+  if(spoon){
+    const[n,u]=spoons(lo*spoon);
+    if(hi!==null)hi*=n/lo;
+    lo=n;unit=hi>1&&u==="cup"?"cups":u;gap=" ";
+  }
+  if(hi===null&&spoon&&unit==="tsp"&&lo>=.19)lo=Math.round(lo*4)/4;          /* there is no 1/3 teaspoon */
+  if(hi===null&&!measured&&!/^sticks?$/i.test(unit))lo=/^cloves?$/i.test(unit)?Math.max(1,Math.round(lo)):Math.max(Math.min(lo,.5),Math.round(lo*2)/2);
+  const big=hi??lo;
+  let amount=show(lo,metric)+(hi!==null?"-"+show(hi,metric):"");
+  const tsp=Math.round(lo*6)/2,left=unit==="tbsp"&&hi===null?tsp%3:0;          /* 2 2/3 tbsp reads better as 2 tbsp + 2 tsp */
+  if(left&&left!==1.5)amount=`${Math.floor(tsp/3)} tbsp + ${nearest(left).text} tsp`;
+  else if(spoon&&hi===null&&unit==="tsp"&&lo<.09)amount="a pinch",unit="",rest=" of"+rest.replace(/^\s+of\b/,"");
+  else if(isUnit)amount+=gap+(spoon?unit:agree(unit,big));
+  else if(/^\s*\([^)]*\)\s*[A-Za-z]/.test(rest))rest=rest.replace(/^(\s*\([^)]*\)\s*)([A-Za-z]+)/,(_,a,w)=>a+agree(w,big)); /* "1 (14 oz) can" */
+  else rest=rest.replace(/([A-Za-z]+)(?=\s*(?:[,(]|$))/,w=>agree(w,big));
+
+  if(measured){
+    /* "1 cup (240 ml)" and "2 cups plus 1 tbsp" */
+    rest=rest.replace(new RegExp(`^(\\s*\\((?:about\\s+)?)(${NUM}\\s*(?:g|kg|ml|l|oz|lbs?|grams?|ounces?|cups?|tbsp|tsp)\\b)`,"i"),(_,a,b)=>a+scale(b,k).amount);
+    rest=rest.replace(/^(\s+(?:plus|\+)\s+)(.*)$/i,(_,a,b)=>{const s=scale(b,k);return a+s.amount+s.rest});
+  }
+  return{amount,rest};
+}
+
+
+/* ---------- Helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const lines=t=>t.split("\n").map(s=>s.trim()).filter(Boolean);
+const isGroup=l=>/:$/.test(l);
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,4000)}
+function sure(b,label){if(b.dataset.sure)return true;const old=b.textContent;b.dataset.sure=1;b.textContent=label;setTimeout(()=>{delete b.dataset.sure;b.textContent=old},4000);return false}
+
+/* ---------- Drawings ---------- */
+let c="";for(let i=0;i<=180;i++){const a=i/90*Math.PI,r=46+3.6*Math.cos(9*a);c+=(i?"L":"M")+(50+r*Math.cos(a)).toFixed(2)+" "+(50+r*Math.sin(a)).toFixed(2)}
+const cog=f=>`<path d="${c}Z" style="fill:${f}"/>`;
+const pie=cog("var(--lcr)")+`<g transform="translate(9 9) scale(.82)">${cog("var(--tom)")}</g><path d="M31 41v9M42 60v9M28 62l5 5M58 66l6 5M69 58l6 1" style="stroke:var(--gua)" stroke-width="4" stroke-linecap="round"/>`;
+const W="M50 50L64-18L130 8L122 38Z";
+$("lg").innerHTML=`<svg viewBox="0 0 108 104" aria-hidden="true"><defs><clipPath id="cogclip"><path d="${c}Z" transform="translate(3 3) scale(.94)"/></clipPath><clipPath id="w1"><path d="${W}"/></clipPath><clipPath id="w0"><path clip-rule="evenodd" d="M-20-20H130V130H-20Z${W}"/></clipPath></defs><g clip-path="url(#w0)">${pie}</g><g transform="translate(8 -7)"><g clip-path="url(#w1)">${pie}</g></g></svg>`;
+const lf="M0 2C-4 0-9-1-9-5c0-2 2-3 3-3-2-3-1-7 2-7 0-3 2-5 4-5s4 2 4 5c3 0 4 4 2 7 1 0 3 1 3 3 0 4-5 5-9 7z";
+const three=[-62,62,0].map(a=>`<path d="${lf}" transform="rotate(${a})"/>`).join("");
+/* Small ingredient drawings, each centered on 0,0 */
+const ART={
+parsley:`<g transform="translate(2 2) rotate(-32) scale(.62)" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-width="7" fill="#fff"><path d="M0 0v22" fill="none"/>${three}</g><g fill="#7DB862"><path d="M0 0v22" stroke="#7DB862" stroke-width="3" fill="none"/>${three}</g></g>`,
+egg:`<path d="M-15-3C-17-13-5-18 3-14c7-4 16 2 13 10 4 7-2 15-9 13C1 16-9 14-10 7-15 6-17 1-15-3z" fill="#fff" stroke="#E9D5CF"/><circle cx="1" cy="-1" r="7.5" fill="#FFB92E"/><path d="M-3-3c1-2 2-3 4-3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+basil:`<g transform="rotate(-25)" stroke="#fff" stroke-width="2"><path d="M0 12C-15 7-13-9 0-16 13-9 15 7 0 12z" fill="#4E9A45"/><path d="M0 14V-8" stroke-width="1.6" stroke-linecap="round"/></g>`,
+lime:`<circle r="13" fill="#7DB862" stroke="#fff" stroke-width="2"/><circle r="10" fill="#E4F2C4"/><path d="M0-9V9M-9 0H9M-6-6L6 6M6-6L-6 6" stroke="#7DB862" stroke-width="1.6"/>`,
+pineapple:`<circle r="13.5" fill="#FFD04A" stroke="#fff" stroke-width="2"/><circle r="4.2" fill="#fff"/><path d="M0-7v-3M0 7v3M7 0h3M-7 0h-3M5-5l2-2M-5 5l-2 2M5 5l2 2M-5-5l-2-2" stroke="#C98A10" stroke-width="1.6" stroke-linecap="round"/>`,
+tomato:`<circle cy="1" r="13" fill="#D8412F" stroke="#fff" stroke-width="2"/><path d="M0-9l-6-2M0-9l6-2M0-9v-5M0-9l-3 5M0-9l3 5" stroke="#3F7D3A" stroke-width="2.4" stroke-linecap="round"/>`,
+chili:`<path d="M9-10C13 4 3 14-13 13-3 10 1 3 1-8z" fill="#D8412F" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M5-9c0-4 1-6 4-7" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M5-9c0-4 1-6 4-7" stroke="#3F7D3A" stroke-width="3" stroke-linecap="round" fill="none"/>`,
+garlic:`<path d="M-2-14h4c0 6 11 8 11 17 0 7-6 10-13 10S-13 10-13 3c0-9 11-11 11-17z" fill="#FBF6EC" stroke="#CDBFA8" stroke-width="1.2"/><path d="M-3-4c-3 4-4 9-1 15M3-4c3 4 4 9 1 15" stroke="#CDBFA8" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+butter:`<g stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M-14-2L-6-9H15L7-2z" fill="#FFE59A"/><path d="M-14-2H7V9H-14z" fill="#FFCB45"/><path d="M7-2L15-9V2L7 9z" fill="#EDB22C"/></g>`,
+onion:`<path d="M0-15c1 6 13 6 13 16S6 14 0 14-13 11-13 1-1-9 0-15z" fill="#E9A33B" stroke="#fff" stroke-width="2"/><path d="M-6-3c-3 5-2 11 1 14M6-3c3 5 2 11-1 14M0-6v18" stroke="#A8651A" stroke-width="1.6" fill="none" stroke-linecap="round"/>`};
+const SLOT=["translate(11 18)","translate(92 79)"];
+const extras=r=>r.drawings.slice(0,2).map((d,i)=>ART[d]?`<g transform="${SLOT[i]}">${ART[d]}</g>`:"").join("");
+/* Whole-dish drawings, used when a recipe has no photo */
+const plate=(fill,inner)=>`<circle cx="50" cy="50" r="35" fill="#fff"/><circle cx="50" cy="50" r="28" fill="${fill}"/>${inner}`;
+const DISH={
+mash:["Mash",plate("#FFE59A",'<path d="M34 52c4-14 26-16 30-3s-17 18-20 8 10-10 12-4" fill="none" stroke="#F2C54B" stroke-width="3.5" stroke-linecap="round"/><rect x="51" y="35" width="13" height="11" rx="2" fill="#FFB92E" transform="rotate(14 57 40)"/>')],
+baked:["Coiled pastry",plate("#F3DDAE",'<path d="M50 50c0-5 9-5 9 2 0 9-17 10-18-2-1-14 25-17 27 1 1 15-14 21-26 17" fill="none" stroke="#C07A2C" stroke-width="7" stroke-linecap="round"/>')],
+curry:["Curry",plate("#F2A71B",'<path d="M35 40l13-5 1 12zM58 58l13-3-4 12zM36 60l11 2-7 8z" fill="#FFE16B"/><circle cx="60" cy="40" r="5.5" fill="#C93A2B"/><path d="M47 54c4-8 12-8 15-5-3 6-9 8-15 5z" fill="#3F7D3A"/>')],
+soup:["Soup",plate("#F0C98F",'<path d="M32 48q6-6 12 0t12 0 12 0M33 57q6-6 12 0t12 0 10 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="58" cy="37" r="5" fill="#C93A2B"/><path d="M38 38c4-6 10-6 13-3-3 5-8 6-13 3z" fill="#3F7D3A"/>')],
+noodles:["Noodles",plate("#E9B46A",'<path d="M32 44c8-8 14 8 22 0s10-4 14 0M31 52c8-8 14 8 22 0s12-4 16 0M34 60c8-8 12 8 20 0s8-3 11 0" fill="none" stroke="#FFF3CF" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="38" r="6" fill="#fff"/><circle cx="60" cy="38" r="3" fill="#FFB92E"/>')]};
+const PATTERN={baked:"coil",sides:"ging",curry:"scal",soup:"dots",grill:"bars"};
+const NAMES={coil:"Teal with coils",ging:"Mustard gingham",scal:"Burgundy scallops",dots:"Pale teal dots",bars:"Burgundy grill lines"};
+const pat=r=>r.pattern||PATTERN[r.type]||"ging";
+const src=f=>urls.get(f)||f.split("/").map(encodeURIComponent).join("/");
+const pic=r=>r.photo?`<svg viewBox="-4 -4 108 108" role="img" aria-label="${esc(r.photoAlt||r.name)}">${cog("#fff")}<image href="${esc(src(r.photo))}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#cogclip)"/>${extras(r)}</svg>`
+ :`<svg viewBox="-4 -4 108 108" aria-hidden="true">${cog(["scal","bars"].includes(pat(r))?"var(--man)":"var(--pea)")}${(DISH[r.dish]||DISH.mash)[1]}${extras(r)}</svg>`;
+
+/* ---------- Recipes, and changes that aren't on GitHub yet ---------- */
+let published=[],changes={save:{},remove:[]},loadError=false;
+const blobs=new Map(),urls=new Map();
+function clean(r){
+  const t=k=>String(r[k]??"").trim(),l=k=>Array.isArray(r[k])?r[k].map(String):[];
+  return{id:t("id"),name:t("name"),type:t("type").toLowerCase(),description:t("description"),label:t("label"),pattern:t("pattern"),photo:t("photo"),photoAlt:t("photoAlt"),dish:t("dish"),drawings:l("drawings"),
+    amount:Number(r.amount)>0?Math.round(r.amount*100)/100:1,step:Number(r.step)>0?Number(r.step):1,ask:t("ask"),unit:t("unit")||"serving",units:t("units")||"servings",makes:t("makes"),prep:t("prep"),cook:t("cook"),total:t("total"),ingredients:l("ingredients"),steps:l("steps"),notes:t("notes"),
+    adaptedFrom:t("adaptedFrom"),adaptedLink:t("adaptedLink"),related:l("related"),storyTitle:t("storyTitle"),storyDate:t("storyDate"),
+    story:(Array.isArray(r.story)?r.story:[]).map(b=>b.photo?{photo:String(b.photo),alt:String(b.alt||""),caption:String(b.caption||""),tape:String(b.tape||"white"),right:!!b.right,beside:!!b.beside,tall:!!b.tall}:{text:String(b.text||"")})};
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const all=()=>[...Object.values(changes.save).filter(r=>!published.some(p=>p.id===r.id)),...published.filter(r=>!changes.remove.includes(r.id)).map(r=>changes.save[r.id]||r)];
+const find=id=>all().find(r=>r.id===id);
+const photosOf=r=>[r.photo,...r.story.map(b=>b.photo)].filter(Boolean);
+/* Unpublished work, photos included, lives in this browser's database */
+let dbp;
+const db=()=>dbp||(dbp=new Promise((ok,no)=>{const q=indexedDB.open("slice-of-pia",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
+async function kv(mode,fn){const d=await db();return new Promise((ok,no)=>{const t=d.transaction("kv",mode),q=fn(t.objectStore("kv"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})}
+async function save(){try{await kv("readwrite",s=>s.put(changes,"changes"));return true}catch(e){return false}}
+function hold(name,blob){blobs.set(name,blob);if(urls.has(name))URL.revokeObjectURL(urls.get(name));urls.set(name,URL.createObjectURL(blob))}
+async function drop(name){blobs.delete(name);URL.revokeObjectURL(urls.get(name));urls.delete(name);try{await kv("readwrite",s=>s.delete("photo:"+name))}catch(e){}}
+async function tidy(){
+  for(const id in changes.save)if(same(changes.save[id],published.find(r=>r.id===id)))delete changes.save[id];
+  changes.remove=changes.remove.filter(id=>published.some(r=>r.id===id));
+  const live=new Set(published.flatMap(photosOf)),used=new Set(all().flatMap(photosOf));
+  for(const n of[...blobs.keys()]){
+    let done=!used.has(n);
+    if(!done&&live.has(n))try{done=(await fetch(src2(n),{method:"HEAD",cache:"no-store"})).ok}catch(e){}
+    if(done)await drop(n);
+  }
+  await save();
+}
+const src2=f=>f.split("/").map(encodeURIComponent).join("/");
+async function load(){
+  try{const r=await fetch("recipes.json",{cache:"no-cache"});if(!r.ok)throw 0;published=(await r.json()).map(clean)}catch(e){loadError=true}
+  try{
+    const old=await kv("readonly",s=>s.get("changes"));if(old&&old.save&&old.remove){for(const id in old.save)old.save[id]=clean(old.save[id]);changes=old}
+    const keys=await kv("readonly",s=>s.getAllKeys());
+    for(const k of keys||[])if(k.startsWith("photo:"))hold(k.slice(6),await kv("readonly",s=>s.get(k)));
+    if(!loadError)await tidy();
+  }catch(e){}
+  $("bad").hidden=!loadError;
+  addEventListener("hashchange",route);route();
+}
+function download(name,blob){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const json=()=>new Blob([JSON.stringify(all(),null,2)+"\n"],{type:"application/json"});
+/* Packs files into one zip, with photos in their folder, so one upload puts everything in place */
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+function crc(u){let c=~0;for(const b of u)c=CRC[(c^b)&255]^(c>>>8);return~c>>>0}
+async function zip(files){
+  const parts=[],dir=[];let at=0,size=0;
+  const head=(sig,list)=>{const v=new DataView(new ArrayBuffer(list.reduce((t,[n])=>t+n,4)));v.setUint32(0,sig,true);let p=4;for(const[n,x]of list){n===2?v.setUint16(p,x,true):v.setUint32(p,x,true);p+=n}return new Uint8Array(v.buffer)};
+  for(const[name,blob]of files){
+    const u=new Uint8Array(await blob.arrayBuffer()),nm=new TextEncoder().encode(name),k=crc(u);
+    const same=[[2,20],[2,0],[2,0],[2,0],[2,33],[4,k],[4,u.length],[4,u.length],[2,nm.length],[2,0]];
+    const h=head(0x04034b50,same),d=head(0x02014b50,[[2,20],...same,[2,0],[2,0],[2,0],[4,0],[4,at]]);
+    parts.push(h,nm,u);dir.push(d,nm);at+=h.length+nm.length+u.length;size+=d.length+nm.length;
+  }
+  return new Blob([...parts,...dir,head(0x06054b50,[[2,0],[2,0],[2,files.length],[2,files.length],[4,size],[4,at],[2,0]])],{type:"application/zip"});
+}
+function bar(){
+  const n=Object.keys(changes.save).length+changes.remove.length,ph=blobs.size,box=$("pending");
+  box.hidden=loadError||!(n||ph);if(box.hidden)return;
+  box.innerHTML=`<div class="in"><b>Only you can see your latest changes, and only in this browser.</b><ol>${ph?`<li>Download your changes and unzip the file. Inside are ${n?"recipes.json and ":""}a photos folder with ${ph} new ${ph===1?"photo":"photos"}.</li><li>On your GitHub repository's main page, choose Add file, then Upload files. Drag in ${n?"both recipes.json and the photos folder":"the photos folder"}.</li>`:`<li>Download recipes.json.</li><li>On your GitHub repository's main page, choose Add file, then Upload files. Drag it in.</li>`}<li>Choose Commit changes. The site updates in a few minutes${ph?", and your other photos stay where they are":""}.</li></ol>
+  <div class="row"><button class="btn" data-a="get">Download changes</button><button class="mini" data-a="undo">Discard changes</button></div></div>`;
+}
+$("pending").onclick=async e=>{
+  const{a}=e.target.dataset;
+  if(a==="get"){const n=Object.keys(changes.save).length+changes.remove.length;if(blobs.size)download("recipe-changes.zip",await zip([...(n?[["recipes.json",json()]]:[]),...blobs]));else download("recipes.json",json())}
+  if(a==="undo"&&sure(e.target,"Tap again to discard everything")){changes={save:{},remove:[]};for(const n of[...blobs.keys()])await drop(n);await save();location.hash="#/";route()}
+};
+
+/* ---------- Home ---------- */
+const metaOf=r=>[r.makes||(r.unit==="serving"?`Serves ${r.amount}`:`Makes ${r.amount} ${r.amount===1?r.unit:r.units}`),r.prep&&"Prep: "+r.prep,r.cook,r.total&&"Total: "+r.total].filter(Boolean).map(esc).join("<br>");
+const link=(r,x="")=>`#/${encodeURIComponent(r.id)}${x}`;
+const tape=r=>r.label?`<span class="tape">${esc(r.label)}</span>`:"";
+const card=r=>`<a class="card" href="${link(r)}"><div class="pic ${pat(r)}"><div class="cog">${pic(r)}</div>${tape(r)}</div><div class="txt"><h2>${esc(r.name)}</h2><p>${esc(r.description)}</p><p class="meta">${metaOf(r)}</p><span class="go">View recipe</span></div></a>`;
+const feature=r=>`<div class="feat"><a class="pic ${pat(r)}" href="${link(r)}" tabindex="-1" aria-hidden="true"><div class="cog">${pic(r)}</div>${tape(r)}</a><div class="txt"><h1>${esc(r.name)}</h1>${r.storyTitle?`<p class="sub">${esc(r.storyTitle)}</p>`:""}<p>${esc(r.description)}</p><p class="meta">${metaOf(r)}</p><div class="row"><a class="btn" href="${link(r,"/recipe")}">Get the recipe</a><a class="btn q" href="${link(r)}">Read the story</a></div></div></div>`;
+let type="";
+function home(){
+  const list=all(),types=[...new Set(list.map(r=>r.type).filter(Boolean))].sort();if(!types.includes(type))type="";
+  const q=$("q").value.trim().toLowerCase(),top=list.find(r=>r.story.length);
+  const hit=r=>(!type||r.type===type)&&[r.name,r.description,r.type,r.label,r.storyTitle,...r.ingredients].join(" ").toLowerCase().includes(q);
+  $("feat").innerHTML=top&&hit(top)?feature(top):"";
+  $("cards").innerHTML=list.filter(r=>r!==top&&hit(r)).map(card).join("");
+  $("none").hidden=loadError||list.some(hit);
+  $("chips").innerHTML=types.length>1?["",...types].map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===type}">${esc(t||"All")}</button>`).join(""):"";
+}
+$("q").oninput=home;
+$("chips").onclick=e=>{const t=e.target.dataset.t;if(t===undefined)return;type=t;home();[...$("chips").children].find(b=>b.dataset.t===t)?.focus()};
+
+/* ---------- Recipe page ---------- */
+$("ck").innerHTML=cog("var(--dcog)");
+const TAPE={white:"#fff",pale:"var(--gua)",mustard:"var(--man)"};
+const fig=(b,cls="")=>`<figure class="${cls}"><img src="${esc(src(b.photo))}" alt="${esc(b.alt||b.caption)}" loading="lazy">${b.caption?`<figcaption class="tape" style="background:${TAPE[b.tape]||"#fff"}${b.right?";left:auto;right:16px":""}">${esc(b.caption)}</figcaption>`:""}</figure>`;
+const prose=t=>t.split(/\n\s*\n/).filter(x=>x.trim()).map(p=>`<p>${esc(p.trim()).replace(/\n/g,"<br>")}</p>`).join("");
+function story(r){
+  let h=`<div class="prose">${r.storyTitle?`<h2>${esc(r.storyTitle)}</h2>`:""}${r.storyDate?`<p>${esc(r.storyDate)}</p>`:""}</div>`;const s=r.story;
+  for(let i=0;i<s.length;i++){
+    const b=s[i];
+    if(!b.photo){h+=`<div class="prose">${prose(b.text)}</div>`;continue}
+    if(b.beside&&s[i+1]&&!s[i+1].photo){h+=`<div class="end">${fig(b)}<div class="prose">${prose(s[++i].text)}</div></div>`;continue}
+    const run=[b];while(s[i+1]&&s[i+1].photo&&!s[i+1].beside)run.push(s[++i]);
+    h+=run.length===1?fig(b,b.tall?"tall":""):`<div class="pics">${run.map((x,k)=>fig(x,run.length%2&&k===run.length-1?"big":x.tall?"tallpic":"")).join("")}</div>`;
+  }
+  return h;
+}
+let R=null,n=1;
+function amounts(flash){
+  if(document.activeElement!==$("n"))$("n").value=n;$("n").classList.toggle("long",String(n).length>2);$("u").textContent=n===1?R.unit:R.units;$("dn").disabled=n<=R.step;$("up").disabled=n>=100;
+  $("ck").style.transform=`rotate(${(n-R.amount)/R.step*40}deg)`;
+  const list=R.ingredients.filter(l=>!isGroup(l));
+  document.querySelectorAll("#ings label span").forEach((e,i)=>{const x=scale(list[i],n/R.amount);e.innerHTML=(x.amount?`<b${/^\s/.test(x.rest)?' class="sp"':""}>${esc(x.amount)}</b>`:"")+esc(x.rest)});
+  $("hint").hidden=n===R.amount;$("hint").textContent=`Scaled to ${n} ${n===1?R.unit:R.units} from ${R.amount}. The steps and times are still written for the original amount.`;
+  if(flash){$("ings").classList.remove("flash");void $("ings").offsetWidth;$("ings").classList.add("flash")}
+}
+const jump=d=>{const s=R.step,x=n/s;n=Math.min(100,Math.max(s,Math.round((d>0?Math.floor(x+1e-6)+1:Math.ceil(x-1e-6)-1)*s*100)/100));$("n").value=n;amounts(1)};
+$("up").onclick=()=>jump(1);$("dn").onclick=()=>jump(-1);
+/* Type an exact amount, like the weight on a package */
+$("n").oninput=()=>{const v=Math.round(Number($("n").value)*100)/100;if(v>0&&v<=100){n=v;amounts(1)}};
+$("n").onblur=()=>{$("n").value=n};$("n").onkeydown=e=>{if(e.key==="Enter")$("n").blur()};
+const checks=()=>{$("ci").hidden=!document.querySelector("#ings input:checked");$("cs").hidden=!document.querySelector("#steps [aria-pressed=true]")};
+$("ings").onchange=checks;
+$("steps").onclick=e=>{const b=e.target.closest("button");if(!b)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");checks()};
+$("ci").onclick=()=>{document.querySelectorAll("#ings input").forEach(i=>i.checked=false);checks()};
+$("cs").onclick=()=>{document.querySelectorAll("#steps button").forEach(b=>b.setAttribute("aria-pressed","false"));checks()};
+function recipe(r){
+  R=r;n=r.amount;$("ings").classList.remove("flash");
+  $("hero").className="hero "+pat(r);$("hpic").innerHTML=pic(r);$("hlab").textContent=r.label;$("hlab").hidden=!r.label;$("htitle").textContent=r.name;$("hdesc").textContent=r.description;$("hmeta").innerHTML=metaOf(r);
+  const url=/^https?:\/\//i.test(r.adaptedLink)?r.adaptedLink:"",from=r.adaptedFrom||(url&&"the original recipe");
+  $("credit").hidden=!from;$("credit").innerHTML=from?`Adapted from ${url?`<a href="${esc(url)}">${esc(from)}</a>`:esc(from)}`:"";
+  const has=r.story.length>0;$("story").hidden=$("hjump").hidden=!has;$("story").innerHTML=has?story(r):"";
+  $("ask").textContent=r.ask||`How many ${r.units}?`;
+  $("ings").innerHTML=r.ingredients.map(l=>isGroup(l)?`<li class="group">${esc(l.slice(0,-1))}</li>`:`<li><label><input type="checkbox"><span></span></label></li>`).join("");
+  $("steps").innerHTML=r.steps.map((t,i)=>`<li><button aria-pressed="false"><b>${i+1}</b><span>${esc(t)}</span></button></li>`).join("");
+  $("notes").innerHTML=r.notes?`<h3>Notes</h3>${esc(r.notes)}`:"";
+  const rest=all().filter(x=>x.id!==r.id),more=[...rest.filter(x=>r.related.includes(x.id)||x.related.includes(r.id)),...rest.filter(x=>!r.related.includes(x.id)&&!x.related.includes(r.id))].slice(0,3);
+  $("moreBox").hidden=!more.length;$("more").innerHTML=more.map(card).join("");
+  checks();amounts();
+}
+document.querySelectorAll(".jump").forEach(b=>b.onclick=()=>$("recipe").scrollIntoView());
+document.querySelectorAll(".bar button").forEach(b=>b.onclick=()=>$(b.dataset.to).scrollIntoView());
+/* The floating button shows only while someone is reading the story */
+function seen(){
+  if($("page").hidden){$("float").hidden=true;return}
+  $("float").hidden=!R.story.length||$("skip").getBoundingClientRect().bottom>0||$("recipe").getBoundingClientRect().top<innerHeight*.8;
+  const st=$("sh").getBoundingClientRect().top<140;document.querySelectorAll(".bar button").forEach((b,i)=>b.toggleAttribute("aria-current",!!i===st));
+}
+addEventListener("scroll",seen,{passive:true});
+/* Keep the screen on */
+let lock=null,want=false;
+$("wake").hidden=!("wakeLock" in navigator);
+async function wake(){
+  try{lock=await navigator.wakeLock.request("screen");if(!want){lock.release();return}}catch(e){want=false;toast("This device won't keep the screen on right now. Low battery mode can block it.")}
+  $("wake").setAttribute("aria-pressed",want);$("wake").textContent=want?"Screen stays on":"Keep screen on";
+}
+function sleep(){want=false;if(lock)lock.release().catch(()=>{});lock=null;$("wake").setAttribute("aria-pressed",false);$("wake").textContent="Keep screen on"}
+$("wake").onclick=()=>{if(want)sleep();else{want=true;wake()}};
+document.addEventListener("visibilitychange",()=>{if(want&&document.visibilityState==="visible")wake()});
+$("print").onclick=()=>print();
+$("copy").onclick=async()=>{
+  const k=n/R.amount,t=[R.name,R.description,"",`Ingredients (${n} ${n===1?R.unit:R.units})`,...R.ingredients.map(l=>{if(isGroup(l))return l;const s=scale(l,k);return"- "+s.amount+s.rest}),"","Steps",...R.steps.map((s,i)=>`${i+1}. ${s}`)];
+  if(R.notes)t.push("","Notes: "+R.notes);
+  try{await navigator.clipboard.writeText(t.join("\n"));toast(`Copied for ${n} ${n===1?R.unit:R.units}`)}catch(e){toast("This browser blocked copying. Select the text instead.")}
+};
+$("del").onclick=async e=>{
+  if(!sure(e.target,"Tap again to delete"))return;
+  const id=R.id;delete changes.save[id];if(published.some(r=>r.id===id))changes.remove.push(id);await tidy();location.hash="#/";toast("Recipe deleted in this browser");
+};
+
+/* ---------- Add and edit ---------- */
+let dirty=false;
+addEventListener("beforeunload",e=>{if(dirty)e.preventDefault()});
+async function openImage(file){try{return await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){toast("This browser can't open that photo. Save it as a JPEG and try again.");return null}}
+/* Redrawing the photo also removes its hidden details, like where it was taken */
+const toJpeg=cv=>new Promise(r=>cv.toBlob(r,"image/jpeg",.84));
+const stamp=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function form(r){
+  const v=r||clean({type:"",dish:"mash",amount:4,unit:"serving",units:"servings"}),back=r?link(r):"#/";
+  const blocks=v.story.map(b=>({...b})),fresh=new Map();let cover=null,photo=v.photo;
+  const view=f=>fresh.has(f)?fresh.get(f).url:src(f);
+  const f=(id,label,o={})=>`<div class="f"><label for="${id}">${label}</label>${o.help?`<small id="${id}-h">${o.help}</small>`:""}${o.area?`<textarea id="${id}" rows="${o.area}" ${o.req?"required":""} ${o.help?`aria-describedby="${id}-h"`:""}>${esc(o.val)}</textarea>`:`<input id="${id}" value="${esc(o.val)}" ${o.attr||""} ${o.req?"required":""} ${o.help?`aria-describedby="${id}-h"`:""}>`}</div>`;
+  const opt=(list,cur)=>list.map(([k,t])=>`<option value="${k}" ${k===cur?"selected":""}>${t}</option>`).join("");
+  const others=all().filter(x=>x.id!==v.id),types=[...new Set(["baked","curry","grill","noodles","sides","soup",...all().map(x=>x.type)].filter(Boolean))].sort();
+  $("edit").innerHTML=`<form novalidate><h1>${r?"Edit recipe":"Add a recipe"}</h1>
+  <fieldset><legend>The dish</legend>${f("e-name","Name",{val:v.name,req:1})}${f("e-desc","Short description of the dish",{val:v.description})}
+   <div class="two">${f("e-type","Type of dish",{val:v.type,attr:'list="types"'})}${f("e-label","Handwritten label",{val:v.label,attr:'maxlength="32"'})}</div><datalist id="types">${types.map(t=>`<option value="${esc(t)}">`).join("")}</datalist></fieldset>
+  <fieldset><legend>The picture</legend><div class="f"><label for="e-photo">Photo</label><small>Shots from above, with the dish in the center, fit best.</small><input type="file" id="e-photo" accept="image/*"></div>
+   <div class="crop" id="crop" hidden><canvas id="cv" width="900" height="900" role="img" aria-label="Photo preview"></canvas><div><div class="f"><label for="z">Zoom</label><input type="range" id="z" min="1" max="3" step=".02" value="1"></div><div class="f"><label for="px">Left and right</label><input type="range" id="px" min="0" max="1" step=".01" value=".5"></div><div class="f"><label for="py">Up and down</label><input type="range" id="py" min="0" max="1" step=".01" value=".5"></div></div></div>
+   <div id="now"></div>${f("e-alt","Describe the photo for people who can't see it",{val:v.photoAlt})}
+   <div class="two"><div class="f"><label for="e-dish">Drawing to use without a photo</label><select id="e-dish">${opt(Object.entries(DISH).map(([k,d])=>[k,d[0]]),v.dish)}</select></div><div class="f"><label for="e-pat">Pattern</label><select id="e-pat"><option value="">Match the type of dish</option>${opt(Object.entries(NAMES),v.pattern)}</select></div></div>
+   <div class="f"><b id="dl">Small drawings, up to two</b><div class="picks" role="group" aria-labelledby="dl">${Object.keys(ART).map(k=>`<label><input type="checkbox" name="art" value="${k}" ${v.drawings.includes(k)?"checked":""}><svg viewBox="-19 -19 38 38" aria-hidden="true"><circle r="19" style="fill:var(--par)"/><g transform="scale(.85)">${ART[k]}</g></svg>${k}</label>`).join("")}</div></div></fieldset>
+  <fieldset><legend>Amounts and times</legend><div class="two">${f("e-amt","How many it makes",{val:v.amount,req:1,attr:'type="number" min="0.1" max="100" step="any"'})}${f("e-unit","One is called a",{val:v.unit})}${f("e-units","More than one",{val:v.units})}</div>
+   <div class="two">${f("e-ask","Question on the dial",{val:v.ask,help:"Optional. For example: How much steak do you have?"})}${f("e-step","Each tap changes it by",{val:v.step,help:"Use 1 for servings, or 0.25 for pounds",attr:'type="number" min="0.05" max="50" step="any"'})}</div>
+   ${f("e-makes","Your own wording",{val:v.makes,help:"Optional. For example: Makes one 9-inch pan"})}
+   <div class="two">${f("e-prep","Prep time",{val:v.prep})}${f("e-cook","Cooking line",{val:v.cook,help:"For example: Bakes for 25 minutes"})}${f("e-total","Total time",{val:v.total})}</div></fieldset>
+  <fieldset><legend>The recipe</legend>${f("e-ing","Ingredients",{val:v.ingredients.join("\n"),area:10,req:1,help:"One per line, with the amount first: 1 1/2 cups rice. End a line with a colon to make a heading, like Sauce:"})}<div class="scalecheck" id="dbl" hidden></div>
+   ${f("e-steps","Steps",{val:v.steps.join("\n"),area:9,req:1,help:"One per line. The numbers are added for you."})}${f("e-notes","Notes",{val:v.notes,area:3})}
+   <div class="two">${f("e-from","Adapted from",{val:v.adaptedFrom})}${f("e-url","Link to the original",{val:v.adaptedLink,attr:'type="url" placeholder="https://"'})}</div>
+   ${others.length?`<div class="f"><b id="rl">Related recipes</b><div class="picks" role="group" aria-labelledby="rl">${others.map(x=>`<label><input type="checkbox" name="rel" value="${esc(x.id)}" ${v.related.includes(x.id)?"checked":""}>${esc(x.name)}</label>`).join("")}</div></div>`:""}</fieldset>
+  <fieldset><legend>The story (optional)</legend><div class="two">${f("e-st","Story title",{val:v.storyTitle})}${f("e-sd","Date",{val:v.storyDate})}</div><div id="blocks" class="f" style="gap:14px"></div>
+   <div class="row"><button type="button" class="btn q" id="addT">Add text</button><label class="btn q" for="addP" style="cursor:pointer">Add photos</label><input type="file" id="addP" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px"></div></fieldset>
+  <p class="err" id="e-err" role="alert"></p><div class="row"><button class="btn">Save recipe</button><a class="btn q" href="${back}">Cancel</a></div></form>`;
+  const val=id=>$(id).value.trim(),fm=$("edit").querySelector("form");
+  fm.addEventListener("input",()=>{dirty=true;$("e-err").textContent=""});
+  /* main photo */
+  const paint=()=>{const im=cover,z=+$("z").value,s=Math.min(im.width,im.height)/z;$("cv").getContext("2d").drawImage(im,(im.width-s)*$("px").value,(im.height-s)*$("py").value,s,s,0,0,900,900)};
+  const now=()=>{$("now").innerHTML=photo&&!cover?`<div class="crop"><img src="${esc(view(photo))}" alt="" style="width:190px;height:190px;object-fit:cover;border-radius:50%"><button type="button" class="mini" id="rmp">Remove photo</button></div>`:"";if($("rmp"))$("rmp").onclick=()=>{photo="";dirty=true;now()}};now();
+  $("e-photo").onchange=async e=>{const im=e.target.files[0]&&await openImage(e.target.files[0]);if(!im)return;cover=im;$("crop").hidden=false;now();$("z").value=1;$("px").value=$("py").value=.5;paint()};
+  for(const i of["z","px","py"])$(i).oninput=paint;
+  fm.querySelectorAll("[name=art]").forEach(b=>b.onchange=()=>{if(fm.querySelectorAll("[name=art]:checked").length>2){b.checked=false;toast("Choose up to two drawings")}});
+  /* scaling check */
+  const dbl=()=>{const l=lines($("e-ing").value).filter(x=>!isGroup(x));$("dbl").hidden=!l.length;$("dbl").innerHTML=`<b>Check the scaling: this is a double batch</b><ul>${l.map(x=>{const s=scale(x,2);return`<li>${esc(s.amount+s.rest)}${s.amount?"":" (stays the same)"}</li>`}).join("")}</ul>`};
+  $("e-ing").oninput=dbl;dbl();
+  /* story */
+  const drawBlocks=()=>{$("blocks").innerHTML=blocks.map((b,i)=>`<div class="block" data-i="${i}">${b.photo?`<img src="${esc(view(b.photo))}" alt=""><div class="f"><label for="c${i}">Handwritten label</label><input id="c${i}" data-k="caption" value="${esc(b.caption)}"></div><div class="f"><label for="a${i}">Describe the photo</label><input id="a${i}" data-k="alt" value="${esc(b.alt)}"></div><label class="check"><input type="checkbox" data-k="beside" ${b.beside?"checked":""}>Put this photo beside the text that follows it</label>`:`<div class="f"><label for="t${i}">Text</label><textarea id="t${i}" data-k="text" rows="6">${esc(b.text)}</textarea></div>`}<div class="row">${i?'<button type="button" class="mini" data-m="-1">Move up</button>':""}${i<blocks.length-1?'<button type="button" class="mini" data-m="1">Move down</button>':""}<button type="button" class="mini" data-m="x">Remove</button></div></div>`).join("")};drawBlocks();
+  $("blocks").oninput=e=>{const k=e.target.dataset.k;if(k)blocks[e.target.closest(".block").dataset.i][k]=e.target.type==="checkbox"?e.target.checked:e.target.value};
+  $("blocks").onclick=e=>{const m=e.target.dataset.m;if(!m)return;const i=+e.target.closest(".block").dataset.i;dirty=true;if(m==="x")blocks.splice(i,1);else{const[b]=blocks.splice(i,1);blocks.splice(i+Number(m),0,b)}drawBlocks()};
+  $("addT").onclick=()=>{blocks.push({text:""});drawBlocks();$("t"+(blocks.length-1)).focus()};
+  $("addP").onchange=async e=>{
+    for(const file of[...e.target.files]){
+      const im=await openImage(file);if(!im)continue;
+      const s=Math.min(1,1400/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+      const blob=await toJpeg(cv),name=`photos/story-${stamp()}.jpg`;fresh.set(name,{blob,url:URL.createObjectURL(blob)});
+      blocks.push({photo:name,alt:"",caption:"",tape:["white","pale","mustard"][blocks.length%3],right:false,beside:false,tall:cv.height>cv.width});
+    }
+    e.target.value="";dirty=true;drawBlocks();
+  };
+  fm.onsubmit=async e=>{
+    e.preventDefault();
+    const miss=[["e-name","a name"],["e-ing","at least one ingredient"],["e-steps","at least one step"]].find(([i])=>!val(i));
+    const amt=Number($("e-amt").value);
+    if(miss||!(amt>0&&amt<=100)){$("e-err").textContent=miss?`Add ${miss[1]} before you save.`:"How many it makes needs to be a number up to 100.";$(miss?miss[0]:"e-amt").focus();return}
+    let id=v.id;
+    if(!id){const slug=val("e-name").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"recipe";id=slug;for(let i=2;["new","edit"].includes(id)||published.some(x=>x.id===id)||changes.save[id];i++)id=slug+"-"+i}
+    for(const b of blocks)if(b.photo&&fresh.has(b.photo)&&b.photo.startsWith("photos/story-")){const f=fresh.get(b.photo),to=b.photo.replace("photos/story-",`photos/${id}-`);fresh.set(to,f);b.photo=to}
+    if(cover){const name=`photos/${id}-${stamp()}.jpg`;fresh.set(name,{blob:await toJpeg($("cv"))});photo=name}
+    const rec=clean({id,name:val("e-name"),type:val("e-type"),description:val("e-desc"),label:val("e-label"),pattern:val("e-pat"),photo,photoAlt:val("e-alt"),dish:val("e-dish"),drawings:[...fm.querySelectorAll("[name=art]:checked")].map(b=>b.value),
+      amount:amt,step:val("e-step"),ask:val("e-ask"),unit:val("e-unit"),units:val("e-units"),makes:val("e-makes"),prep:val("e-prep"),cook:val("e-cook"),total:val("e-total"),ingredients:lines($("e-ing").value),steps:lines($("e-steps").value),notes:val("e-notes"),adaptedFrom:val("e-from"),adaptedLink:val("e-url"),
+      related:[...fm.querySelectorAll("[name=rel]:checked")].map(b=>b.value),storyTitle:val("e-st"),storyDate:val("e-sd"),story:blocks.filter(b=>b.photo||b.text.trim())});
+    let kept=true;
+    for(const p of photosOf(rec))if(fresh.has(p)){hold(p,fresh.get(p).blob);try{await kv("readwrite",s=>s.put(fresh.get(p).blob,"photo:"+p))}catch(x){kept=false}}
+    changes.save[id]=rec;kept=await save()&&kept;await tidy();dirty=false;
+    location.hash=link(rec);toast(kept?"Recipe saved in this browser":"This browser can't keep changes. Download your files before you close the page.");
+  };
+}
+
+/* ---------- Which page to show ---------- */
+function route(){
+  const[,a="",b=""]=location.hash.split("/");let id="",sub="";try{id=decodeURIComponent(a);sub=decodeURIComponent(b)}catch(e){}
+  const editing=id==="new"||(id==="edit"&&find(sub)),r=editing?null:find(id);
+  dirty=false;if(!r)sleep();
+  $("home").hidden=!!(editing||r);$("page").hidden=!r;$("edit").hidden=!editing;$("edit").innerHTML="";
+  $("all").hidden=!(editing||r);$("q").hidden=!!(editing||r);
+  $("editLink").hidden=$("del").hidden=!r;if(r)$("editLink").href=`#/edit/${encodeURIComponent(r.id)}`;
+  document.title=(r?r.name+" - ":editing?"Recipe form - ":"")+"A Slice of Pia";
+  bar();if(editing)form(id==="new"?null:find(sub));else if(r)recipe(r);else home();
+  scrollTo({top:0,behavior:"instant"});(r?$("page"):editing?$("edit"):$("home")).focus({preventScroll:true});
+  if(r&&sub==="recipe")$("recipe").scrollIntoView({behavior:"instant"});
+  seen();
+}
+load();
+</script>
+</body>
+</html>
