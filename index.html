@@ -236,12 +236,23 @@ function agree(word,n){
   if(!r)return word;
   return word[0]===word[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r;
 }
-/* Pick a spoon or cup size that is easy to measure. Input is in teaspoons. */
-function spoons(tsp){
-  const cups=tsp/48,c=nearest(cups);
-  if(cups>=1||(cups>=.24&&Math.abs(c.value-cups)/cups<.03&&!/8/.test(c.text)))return[cups,cups>1.001?"cups":"cup"];
-  if(tsp>=2.99)return[tsp/3,"tbsp"];
-  return[tsp,"tsp"];
+/* Turns teaspoons into an amount that is easy to measure. Each ingredient moves up through
+   tsp, tbsp, and cups once, and never switches back as the recipe grows. */
+const nearestOf=(x,list)=>{const w=Math.floor(x+1e-9),f=x-w;return w+list.reduce((a,b)=>Math.abs(b-f)<Math.abs(a-f)?b:a)};
+function easy(tsp,written){
+  const step=(x,by)=>Math.round(x/by+1e-9)*by;
+  if(written==="cup"&&tsp>=11){                                   /* 1/4 cup and up stays in cups */
+    const c=nearestOf(tsp/48,[0,1/8,1/4,1/3,3/8,1/2,5/8,2/3,3/4,7/8,1]),e=Math.round(c*24);
+    if(e%6===3&&c>.2)return[c-1/8,"cup"," + 2 tbsp"];             /* there is no 1/8 cup */
+    return[c,"cup",""];
+  }
+  if(written==="tsp"&&step(tsp,.5)<6){
+    if(tsp<.09)return[0,"pinch",""];
+    return[tsp<.19?1/8:tsp<3?step(tsp,.25):step(tsp,.5),"tsp",""];
+  }
+  if(tsp<2.8)return[tsp<.19?1/8:step(tsp,.25),"tsp",""];
+  const t=Math.max(1,step(tsp/3,.5));
+  return t<8?[t,"tbsp",""]:[nearestOf(tsp/48,[0,1/4,1/3,1/2,2/3,3/4,1]),"cup",""];
 }
 /* Returns {amount,rest}. Lines that do not start with an amount come back unchanged. */
 function scale(line,k){
@@ -258,19 +269,17 @@ function scale(line,k){
   if(k===1)return{amount:m[0]+(isUnit?um[0]:""),rest};
 
   let lo=toNumber(m[1])*k,hi=m[3]?toNumber(m[3])*k:null;
+  let extra="";
   if(spoon){
-    const[n,u]=spoons(lo*spoon);
-    if(hi!==null)hi*=n/lo;
-    lo=n;unit=hi>1&&u==="cup"?"cups":u;gap=" ";
+    const w=spoon===48?"cup":spoon===3?"tbsp":"tsp",[a,u,x]=easy(lo*spoon,w);
+    if(hi!==null){const per={cup:48,tbsp:3,tsp:1}[u]||1;hi=easy(hi*spoon,w)[1]===u?easy(hi*spoon,w)[0]:hi*spoon/per}
+    lo=a;extra=hi===null?x:"";unit=u==="cup"&&(hi??lo)>1.001?"cups":u;gap=" ";
   }
-  if(hi===null&&spoon&&unit==="tsp"&&lo>=.19)lo=Math.round(lo*4)/4;          /* there is no 1/3 teaspoon */
   if(hi===null&&!measured&&!/^sticks?$/i.test(unit))lo=/^cloves?$/i.test(unit)?Math.max(1,Math.round(lo)):Math.max(Math.min(lo,.5),Math.round(lo*2)/2);
   const big=hi??lo;
   let amount=show(lo,metric)+(hi!==null?"-"+show(hi,metric):"");
-  const tsp=Math.round(lo*6)/2,left=unit==="tbsp"&&hi===null?tsp%3:0;          /* 2 2/3 tbsp reads better as 2 tbsp + 2 tsp */
-  if(left&&left!==1.5)amount=`${Math.floor(tsp/3)} tbsp + ${nearest(left).text} tsp`;
-  else if(spoon&&hi===null&&unit==="tsp"&&lo<.09)amount="a pinch",unit="",rest=" of"+rest.replace(/^\s+of\b/,"");
-  else if(isUnit)amount+=gap+(spoon?unit:agree(unit,big));
+  if(unit==="pinch"&&spoon)amount="a pinch",rest=" of"+rest.replace(/^\s+of\b/,"");
+  else if(isUnit)amount+=gap+(spoon?unit+extra:agree(unit,big));
   else if(/^\s*\([^)]*\)\s*[A-Za-z]/.test(rest))rest=rest.replace(/^(\s*\([^)]*\)\s*)([A-Za-z]+)/,(_,a,w)=>a+agree(w,big)); /* "1 (14 oz) can" */
   else rest=rest.replace(/([A-Za-z]+)(?=\s*(?:[,(]|$))/,w=>agree(w,big));
 
